@@ -34,7 +34,10 @@ h1 .gold{color:var(--gold)}h2{font-size:1.9rem;margin:54px 0 18px}h2::after{cont
 .skills{display:flex;flex-wrap:wrap;gap:10px}.skills span{background:var(--panel);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
 .channel{border:1px solid rgba(245,196,81,.5);background:linear-gradient(135deg,rgba(245,196,81,.14),rgba(45,212,191,.08));border-radius:22px;padding:28px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-[lang=ar]{display:none}body.ar [lang=en]{display:none}body.ar [lang=ar]{display:revert}
+bdi{unicode-bidi:isolate}
+#toggle [lang=ar]{display:inline}
+body.ar .eyebrow{letter-spacing:0;text-transform:none}
+body [lang=ar]{display:none}body.ar [lang=en]{display:none}body.ar [lang=ar]{display:revert}
 body.ar{direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,Arial,sans-serif}
 body.ar .lead,body.ar .card p{font-size:1.05rem}
 </style>
@@ -43,7 +46,7 @@ body.ar .lead,body.ar .card p{font-size:1.05rem}
 <div class="wrap">
 <nav>
   <div class="brand">AHMED <span>EL-BAROODI</span></div>
-  <button id="toggle" type="button">بالعامية المصرية</button>
+  <button id="toggle" type="button" aria-pressed="false"><span dir="rtl" lang="ar">بالعامية المصرية</span></button>
 </nav>
 
 <section class="hero">
@@ -85,17 +88,17 @@ body.ar .lead,body.ar .card p{font-size:1.05rem}
   <span>SQL</span><span>Python</span><span>Power BI / DAX</span><span>DuckDB</span><span>Excel / Power Query</span><span>LLM APIs</span><span>AI Agents</span><span>Apps Script</span><span>Ollama</span><span>Playwright</span><span>Web Scraping</span><span>Arabic NLP / TTS</span><span>Docker</span><span>Git</span>
 </div>
 
-<h2 lang="en">«بتاع الـ AI» — free teaching</h2>
-<h2 lang="ar">«بتاع الـ AI» — تعليم ببلاش</h2>
+<h2 lang="en"><bdi dir="rtl">«بتاع الـ AI»</bdi> — free teaching</h2>
+<h2 lang="ar"><bdi dir="rtl">«بتاع الـ AI»</bdi> — تعليم ببلاش</h2>
 <section class="channel">
-  <p lang="en" style="font-size:1.15rem;margin-top:0">I create <b>«بتاع الـ AI»</b> — free AI &amp; data teaching in Egyptian Arabic under one slogan: <b>«AI تحت خط الفقر»</b> (AI below the poverty line). Real tools, real screens, no paywalls.</p>
-  <p lang="ar" style="font-size:1.15rem;margin-top:0">أنا صانع قناة <b>«بتاع الـ AI»</b> — تعليم ذكاء وداتا ببلاش بالعامية المصرية تحت شعار واحد: <b>«AI تحت خط الفقر»</b>. أدوات حقيقية وشاشات حقيقية، من غير ما تدفع حاجة.</p>
-  <p>YouTube · Facebook · Instagram <b>@beta3_el_ai</b> &nbsp;|&nbsp; TikTok <b>@beta3.el.ai</b></p>
+  <p lang="en" style="font-size:1.15rem;margin-top:0">I create <b><bdi dir="rtl">«بتاع الـ AI»</bdi></b> — free AI &amp; data teaching in Egyptian Arabic under one slogan: <b><bdi dir="rtl">«AI تحت خط الفقر»</bdi></b> (AI below the poverty line). Real tools, real screens, no paywalls.</p>
+  <p lang="ar" style="font-size:1.15rem;margin-top:0">أنا صانع قناة <b><bdi dir="rtl">«بتاع الـ AI»</bdi></b> — تعليم ذكاء وداتا ببلاش بالعامية المصرية تحت شعار واحد: <b><bdi dir="rtl">«AI تحت خط الفقر»</bdi></b>. أدوات حقيقية وشاشات حقيقية، من غير ما تدفع حاجة.</p>
+  <p>YouTube · Facebook · Instagram <b><bdi dir="ltr">@beta3_el_ai</bdi></b> &nbsp;|&nbsp; TikTok <b><bdi dir="ltr">@beta3.el.ai</bdi></b></p>
 </section>
 
 <footer>
   <span><b>Ahmed El-Baroodi</b> · Cairo, Egypt</span>
-  <span><a href="https://www.linkedin.com/in/assg1994">LinkedIn</a> · <a href="https://github.com/assg1994">GitHub</a> · <a href="mailto:ahsamy1994@gmail.com">ahsamy1994@gmail.com</a></span>
+  <span><a href="https://www.linkedin.com/in/assg1994">LinkedIn</a> · <a href="https://github.com/assg1994">GitHub</a> · <a href="mailto:ahsamy1994@gmail.com"><bdi dir="ltr">ahsamy1994@gmail.com</bdi></a></span>
 </footer>
 </div>
 
@@ -117,12 +120,13 @@ document.getElementById('projects').innerHTML=projects.map(p=>`
   <span class="tag">${p[5]}</span>
 </article>`).join('');
 const btn=document.getElementById('toggle');
-btn.onclick=()=>{
+btn.addEventListener('click',()=>{
   const ar=document.body.classList.toggle('ar');
   document.documentElement.lang=ar?'ar':'en';
   document.documentElement.dir=ar?'rtl':'ltr';
-  btn.textContent=ar?'English':'بالعامية المصرية';
-};
+  btn.setAttribute('aria-pressed',String(ar));
+  btn.innerHTML=ar?'English':'<span dir="rtl" lang="ar">بالعامية المصرية</span>';
+});
 </script>
 </body>
 </html>

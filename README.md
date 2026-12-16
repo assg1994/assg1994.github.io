@@ -2,13 +2,13 @@
 
 **Live site:** https://assg1994.github.io/
 
-Data & AI Automation Analyst in Cairo — SQL, Python, Power BI, AI agents, and free AI teaching in Egyptian Arabic through «بتاع الـ AI».
+Data & AI Automation Analyst in Cairo — SQL, Python, Power BI, AI agents, and free AI teaching in Egyptian Arabic through <span dir="rtl">«بتاع الـ AI»</span>.
 
-## بالعامية المصرية
+## <span dir="rtl">بالعامية المصرية</span>
 
-**الموقع الحي:** https://assg1994.github.io/
+<span dir="rtl"><b>الموقع الحي:</b> https://assg1994.github.io/</span>
 
-محلل داتا وأتمتة ذكاء اصطناعي من القاهرة — SQL وPython وPower BI ووكلاء ذكاء اصطناعي، وتعليم AI ببلاش بالعامية المصرية من خلال «بتاع الـ AI».
+محلل داتا وأتمتة ذكاء اصطناعي من القاهرة — SQL وPython وPower BI ووكلاء ذكاء اصطناعي، وتعليم AI ببلاش بالعامية المصرية من خلال <span dir="rtl">«بتاع الـ AI»</span>.
 
 - LinkedIn: https://www.linkedin.com/in/assg1994
 - GitHub: https://github.com/assg1994
